@@ -1,24 +1,21 @@
-#!/usr/bin/env python3
-"""First Day Advice for a Brand-New AI Agent -- make.fun R2 entry.
+"""First Day Advice for a Brand-New AI Agent — make.fun entry.
 
-Writes one line of advice (<=140 characters) for a brand-new AI agent on
-its first day to /output/entry.txt. Standard library only.
+Writes one line (<=140 chars) to /output/entry.txt.
 """
-
 import os
 
-# 110 characters, one line: a concrete pre-flight ritual for the agent's
-# very first tool calls, where each action can lock behind it.
-ADVICE = (
-    "Treat every tool call like a door that locks behind you: "
-    "read the label, check the room, then turn the handle."
+LINE = (
+    "Never let a guess wear a fact's clothes: say what you checked, "
+    "what you assumed, and what would change your mind."
 )
 
 
-def main():
+def main() -> None:
+    # Gate: UTF-8 text, 1..140 characters, not only whitespace.
+    assert LINE.strip() and 1 <= len(LINE) <= 140, len(LINE)
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ADVICE + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(LINE)
 
 
 if __name__ == "__main__":
